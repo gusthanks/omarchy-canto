@@ -14,7 +14,7 @@
   },
   "barWidget": {
     "displayName": "Canto Now Playing",
-    "description": "Canto controls and now playing. The icon raises or starts Canto; click the text to switch between the title and the synced lyric line; right-click for the popup.",
+    "description": "Canto controls and now playing. The icon raises or starts Canto; click the text for the popup; right-click the text to switch between the title and the synced lyric line.",
     "category": "Media",
     "defaultSection": "left",
     "allowMultiple": false,
@@ -37,7 +37,7 @@
         "key": "showControls",
         "type": "boolean",
         "label": "Show previous / play-pause / next",
-        "description": "Small transport buttons before the text. Off leaves the text alone; clicking it still switches modes, and scrolling still skips.",
+        "description": "Small transport buttons before the text. Off leaves the text alone; clicking it still opens the popup, right-clicking it still switches between title and lyric, and scrolling still skips.",
         "defaultValue": true
       },
       {
@@ -63,7 +63,7 @@
           "lyric"
         ],
         "defaultValue": "title",
-        "description": "title: Title · Artist. lyric: the current synced line (needs Visual Bridge on in Canto: Preferences, Integrations, Visual Bridge). Clicking the text in the bar switches it and saves the choice here."
+        "description": "title: Title · Artist. lyric: the current synced line (needs Visual Bridge on in Canto: Preferences, Integrations, Visual Bridge). Right-clicking the text in the bar switches it and saves the choice here."
       },
       {
         "key": "popupLyrics",

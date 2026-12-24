@@ -204,7 +204,8 @@ Item {
       onWheelMoved: function(d) { root.wheelMoved(d) }
     }
 
-    // The text area: the mode glyph and the text. Click switches the mode.
+    // The text area: the mode glyph and the text. A click opens the popup, a
+    // right click switches the mode.
     Item {
       id: textArea
       anchors.verticalCenter: parent.verticalCenter
