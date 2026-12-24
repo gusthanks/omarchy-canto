@@ -57,6 +57,11 @@ animations are off there).
 What the harness cannot render (the real popup window, real MPRIS from Canto, the real
 bar) is checked by the user after deploying, not by you on their live shell.
 
+Without Omarchy on your machine, GitHub runs the same `check` and `docs` on every push
+(`.github/workflows/render.yml`: Quickshell from Arch, Omarchy's `shell/` libraries from its
+repository, the Tokyo Night theme) and keeps the pictures as the run's `widget-renders`
+artifact. Look at them there before saying a visual change is done.
+
 ## Deploy once, at the end, and restart the bar
 
 When ALL the requested work is finished, tested in the harness and committed:

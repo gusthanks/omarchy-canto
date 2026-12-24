@@ -1,0 +1,71 @@
+name: render
+
+# Draws the widget on GitHub's machines, with no desktop and no Canto: Quickshell,
+# Omarchy's own bar libraries (Commons and Ui, from the newest commit of Omarchy's
+# repository), this repository's dev harness and its mock track. It first compiles
+# every QML type, BarWidget.qml included, so a change in Omarchy that breaks the
+# widget shows up here. The pictures are saved as the "widget-renders" artifact of
+# each run; dev/run.sh says what each one shows.
+#
+# It is the harness's strip of bar and popup frame, not Omarchy's running bar: the
+# real popup window, clicks, MPRIS and the user's own theme are not exercised.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: "Render the widget"
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    timeout-minutes: 15
+    env:
+      OMARCHY_PATH: /opt/omarchy
+      XDG_RUNTIME_DIR: /tmp/runtime
+      # No display here: every Quickshell run draws offscreen
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - name: Install Quickshell, a Nerd Font and tools
+        run: pacman -Syu --noconfirm --needed git quickshell qt6-svg mesa fontconfig ttf-jetbrains-mono-nerd
+
+      - uses: actions/checkout@v7
+
+      - name: Get Omarchy's bar libraries and a theme
+        run: |
+          git clone --depth 1 https://github.com/basecamp/omarchy "$OMARCHY_PATH"
+          git -C "$OMARCHY_PATH" log -1 --format='Omarchy %h, %cd'
+          cat "$OMARCHY_PATH/version"
+          mkdir -p "$HOME/.local/state/omarchy/current" "$XDG_RUNTIME_DIR"
+          chmod 700 "$XDG_RUNTIME_DIR"
+          cp -r "$OMARCHY_PATH/themes/tokyo-night" "$HOME/.local/state/omarchy/current/theme"
+          {
+            echo "Drawn with Omarchy $(cat "$OMARCHY_PATH/version") at $(git -C "$OMARCHY_PATH" log -1 --format='%h (%cs)'),"
+            echo "$(quickshell --version | head -n 1), the Tokyo Night theme and the font $(fc-match -f '%{family[0]}' monospace)."
+            echo "The pictures are in the widget-renders artifact below."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Compile every QML type against Omarchy
+        run: dev/run.sh check
+
+      - name: Render the bar and the popup
+        run: |
+          rm -f docs/*.png
+          dev/run.sh docs
+          LANGUAGE=pt-BR dev/run.sh panel-hint
+          ls -la docs
+
+      - name: Show the logs when something failed
+        if: failure()
+        run: |
+          for log in "$XDG_RUNTIME_DIR"/gusthx-canto-dev/*.log; do echo "== $log"; tail -n 40 "$log"; done || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: widget-renders
+          path: docs/*.png
+          if-no-files-found: error

@@ -165,6 +165,9 @@ cross-fading text), `Model.js` (pure helpers), `i18n/*.json` (strings, read thro
 `Commons.Translations`), `dev/` (harness, mocks, tests, deploy, and `dev/contract/`: what the
 widget relies on from Canto, checked against Canto on every push).
 
+GitHub runs `check` and `docs` on every push too, against the newest Omarchy, and keeps the
+pictures as the `widget-renders` artifact of the run (Actions tab, the "render" workflow).
+
 When everything is committed and tested, install it into your own bar once:
 
 ```bash

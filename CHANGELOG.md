@@ -20,6 +20,9 @@
   call to it, and `dev/run.sh contract` compares it with a Canto checkout.
 - A GitHub Actions workflow runs the tests and the contract check against Canto's main
   branch on every push.
+- A second workflow compiles every QML type against the newest Omarchy and draws the bar and
+  the popup with the dev harness, on GitHub's machines, with no desktop. Each run keeps the
+  pictures as its `widget-renders` artifact.
 
 ## 0.3.1 (2026-11-23)
 

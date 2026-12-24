@@ -161,6 +161,9 @@ LANGUAGE=pt-BR dev/run.sh panel-hint   # docs/panel-hint-pt-BR.png
 omarchy plugin validate .
 ```
 
+O GitHub também roda o `check` e o `docs` a cada envio, contra o Omarchy mais novo, e guarda as
+imagens no artefato `widget-renders` da execução (aba Actions, rotina "render").
+
 Quando tudo estiver commitado e testado, instale na sua barra uma vez só:
 
 ```bash
