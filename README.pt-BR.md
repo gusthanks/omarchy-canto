@@ -152,7 +152,8 @@ da tela, então nada aparece no monitor.
 
 ```bash
 dev/run.sh check     # compila todos os tipos QML, BarWidget.qml incluído
-dev/run.sh test      # testes do Model.js e dos catálogos de texto (node --test, sem npm)
+dev/run.sh test      # testes do Model.js, dos catálogos de texto, do manifesto e do contrato (node --test, sem npm)
+dev/run.sh contract  # compara dev/contract/canto.json com um clone do Canto em ../canto
 dev/run.sh docs      # docs/bar.png, bar-closed.png, bar-lyric.png, bar-lyric-page1.png,
                      # bar-lyric-page2.png, panel.png, panel-unliked.png, panel-hint.png
 dev/run.sh preview   # as pílulas e o popup numa janela

@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- The bar settings form said a click on the text switches between the title and the lyric
+  line, in three descriptions (the widget, `showControls` and `startMode`). Since 0.3.0 a
+  click opens the popup and a right click switches; the descriptions now say so.
+
+### Development
+
+- `dev/run.sh test` ran no test on current Node (22 and later take the folder it was given
+  as a module to run). It now passes the test files.
+- New tests hold `manifest.json` to the code and the docs: defaults, the settings
+  `BarWidget.qml` reads, an example for each setting in both READMEs, the version against
+  this file, and the click descriptions.
+- `dev/contract/canto.json` records what the widget relies on from Canto (the Visual Bridge
+  fields and the D-Bus names of the like call). Tests hold the parser, the mocks and the like
+  call to it, and `dev/run.sh contract` compares it with a Canto checkout.
+- A GitHub Actions workflow runs the tests and the contract check against Canto's main
+  branch on every push.
+
 ## 0.3.1 (2026-11-23)
 
 ### Changed

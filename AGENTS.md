@@ -30,7 +30,8 @@ off; `HEADLESS=0` draws on a background layer surface instead. Everything runs u
 
 ```bash
 dev/run.sh check            # compile every type, BarWidget.qml included (deploy runs this too)
-dev/run.sh test             # Model.js + i18n catalog tests (node --test, no npm packages)
+dev/run.sh test             # Model.js, i18n catalog, manifest and contract tests (node --test, no npm packages)
+dev/run.sh contract         # dev/contract/canto.json against a Canto checkout in ../canto (or pass its path)
 dev/run.sh bar              # docs/bar.png              icon, controls, Title · Artist
 dev/run.sh bar-closed       # docs/bar-closed.png       Canto closed: the dimmed icon
 dev/run.sh bar-lyric        # docs/bar-lyric.png        lyric mode, a line that fits
@@ -88,6 +89,14 @@ of a task.
   left, the progress timer (1 s) only while the popup is open; the bridge file is watched
   only in lyric mode, with the heart in the bar, or with the popup open; the cover is loaded
   only while the popup is open.
+- What the widget relies on from Canto (the Visual Bridge fields and the D-Bus names of the
+  like call) is recorded in `dev/contract/canto.json`, copied from Canto's
+  `doc/VisualBridge.md`. The tests hold `Model.js`, the mocks and `CantoSource.qml` to it,
+  and CI compares it with Canto's main branch. To read a new field, get it into Canto's
+  document first, then run `dev/run.sh contract --update`; never edit the file by hand.
+- `manifest.json` is tested against the code: defaults, the settings `BarWidget.qml` reads,
+  the README examples, the version (the newest `CHANGELOG.md` entry) and what the
+  descriptions say a click does.
 - Canto's bridge fields `lyric_previous`, `lyric_next`, `lyric_ends_in_ms` and `liked` are
   newer than the bridge itself: keep the fallbacks for builds that leave them out (no heart
   without `liked`).

@@ -1,0 +1,35 @@
+name: tests
+
+# The unit tests, and the contract with Canto: dev/contract/canto.json must
+# match what Canto's main branch documents in doc/VisualBridge.md.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: "Unit tests"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Model, catalog, manifest and contract tests
+        run: node --version && node --test dev/tests/*.test.js
+
+  contract:
+    name: "Contract with Canto"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check out Canto beside the widget
+        uses: actions/checkout@v7
+        with:
+          repository: gusthanks/canto
+          path: canto-app
+
+      - name: Compare dev/contract/canto.json with Canto's doc/VisualBridge.md
+        run: node dev/contract/check.mjs canto-app

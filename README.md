@@ -148,7 +148,8 @@ file, and Canto does not need to run. Captures render offscreen, so nothing show
 
 ```bash
 dev/run.sh check     # compile every QML type, BarWidget.qml included
-dev/run.sh test      # Model.js and i18n catalog tests (node --test, no npm packages)
+dev/run.sh test      # Model.js, i18n catalog, manifest and contract tests (node --test, no npm packages)
+dev/run.sh contract  # compare dev/contract/canto.json with a Canto checkout in ../canto
 dev/run.sh docs      # docs/bar.png, bar-closed.png, bar-lyric.png, bar-lyric-page1.png,
                      # bar-lyric-page2.png, panel.png, panel-unliked.png, panel-hint.png
 dev/run.sh preview   # the pills and the popup in a window
@@ -161,7 +162,8 @@ Layout: `BarWidget.qml` (the bar slot: settings, mode toggle, wheel, popup windo
 (Canto's colorful app icon from `assets/`), `Bridge.qml` (reads the Visual
 Bridge file: the lyric, the lines around it, timing), `Pill.qml` (buttons, text, paging), `NowPlayingView.qml` (the popup's content), `FadeText.qml` (the
 cross-fading text), `Model.js` (pure helpers), `i18n/*.json` (strings, read through
-`Commons.Translations`), `dev/` (harness, mocks, tests, deploy).
+`Commons.Translations`), `dev/` (harness, mocks, tests, deploy, and `dev/contract/`: what the
+widget relies on from Canto, checked against Canto on every push).
 
 When everything is committed and tested, install it into your own bar once:
 
