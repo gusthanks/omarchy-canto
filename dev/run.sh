@@ -17,7 +17,10 @@
 #   dev/run.sh docs         all of the captures above
 #   dev/run.sh check        compile every plugin type, BarWidget.qml included
 #                           (declared, never instantiated); run before deploy
-#   dev/run.sh test         Model.js + catalog unit tests (node --test, no npm deps)
+#   dev/run.sh test         Model.js, catalog, manifest and contract unit tests
+#                           (node --test, no npm deps)
+#   dev/run.sh contract [CANTO] compare dev/contract/canto.json with a Canto
+#                           checkout (default ../canto); --update rewrites it
 #
 # LANGUAGE picks the shell language for the run (default en), e.g.
 # LANGUAGE=pt-BR dev/run.sh panel. Captures render offscreen (HEADLESS=1, the
@@ -71,7 +74,10 @@ case "${1:-preview}" in
   panel)      render panel      "$repo/docs/panel$suffix.png" ;;
   panel-hint) render panel-hint "$repo/docs/panel-hint$suffix.png" ;;
   docs)       for m in bar bar-closed bar-lyric bar-lyric-page1 bar-lyric-page2 panel panel-unliked panel-hint; do "$0" "$m"; done ;;
-  test)       nice -n 19 node --test "$repo/dev/tests/" ;;
+  # One file per argument: newer Node takes a folder here as a module to run,
+  # and fails without running a test.
+  test)       nice -n 19 node --test "$repo"/dev/tests/*.test.js ;;
+  contract)   nice -n 19 node "$repo/dev/contract/check.mjs" "${@:2}" ;;
   check)
     # Compile-only: types are declared inside Components that never get created,
     # so no window opens and no D-Bus/MPRIS connection is made.
@@ -86,5 +92,5 @@ case "${1:-preview}" in
     grep -a 'CHECK ' "$cfg/check.log" | sed 's/^.*CHECK /CHECK /'
     grep -a 'CHECK ' "$cfg/check.log" | grep -q . || { echo "check produced no output (log: $cfg/check.log)" >&2; exit 1; }
     ! grep -a 'CHECK ' "$cfg/check.log" | grep -vq ' OK$' ;;
-  *) sed -n '2,27p' "$0"; exit 1 ;;
+  *) sed -n '2,29p' "$0"; exit 1 ;;
 esac

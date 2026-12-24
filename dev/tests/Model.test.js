@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
-// Run with `node --test dev/tests/` (or dev/run.sh test): no dependencies.
+// Run with `dev/run.sh test` (or `node --test dev/tests/*.test.js`): no dependencies.
 // Tests run against the real Model.js (a QML JavaScript resource that also
 // exports through `module.exports` when one exists), the real i18n/ catalogs
 // and the harness's mock Visual Bridge file.

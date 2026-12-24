@@ -1,0 +1,44 @@
+{
+  "about": "What this widget relies on from Canto: the fields of a Visual Bridge frame (names and value types) and the D-Bus names of the like call, taken from Canto's doc/VisualBridge.md. Never edit by hand: dev/run.sh contract --update rewrites it from a Canto checkout.",
+  "canto_version": "0.1.5",
+  "bridge_fields": {
+    "app": "string",
+    "version": "number",
+    "active": "boolean",
+    "playing": "boolean",
+    "track": {
+      "id": "string",
+      "title": "string",
+      "artists": "array",
+      "album": "string",
+      "duration_ms": "number",
+      "progress_ms": "number",
+      "artwork_url": "string"
+    },
+    "lyric": "string",
+    "lyric_previous": "string",
+    "lyric_next": "string",
+    "lyric_ends_in_ms": "number",
+    "liked": "boolean",
+    "audio": {
+      "rms": "number",
+      "peak": "number"
+    },
+    "theme": {
+      "kind": "string",
+      "is_dark": "boolean",
+      "background": "string",
+      "surface": "string",
+      "foreground": "string",
+      "accent": "string",
+      "highlight": "string"
+    },
+    "updated_at_ms": "number"
+  },
+  "dbus": {
+    "bus": "org.mpris.MediaPlayer2.canto",
+    "object": "/org/mpris/MediaPlayer2",
+    "interface": "io.github.gusthanks.Canto.Player",
+    "method": "ToggleLiked"
+  }
+}
